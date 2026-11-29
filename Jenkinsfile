@@ -42,8 +42,10 @@ pipeline {
 
     post {
         always {
-            sh 'docker logout || true'
-            sh 'docker image prune -f || true'
+           stage('Build Docker Image') {
+            steps {
+                dir('task-5-jenkins-pipeline') {
+                    sh "docker build -t ${FULL_IMAGE} -t ${LATEST_IMAGE} ."
+                }
+            }
         }
-    }
-}
