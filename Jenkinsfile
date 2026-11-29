@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_NAMESPACE = "instantprachi"
-        IMAGE_NAME       = "jenkins-cicd-app"
-        IMAGE_TAG        = "${BUILD_NUMBER}"
+        DOCKER_NAMESPACE = "bsudarshan7"
+        IMAGE_NAME       = "ansible-cicd-demo"
+        IMAGE_TAG        = "v${BUILD_NUMBER}"
         FULL_IMAGE       = "${DOCKER_NAMESPACE}/${IMAGE_NAME}:${IMAGE_TAG}"
         LATEST_IMAGE     = "${DOCKER_NAMESPACE}/${IMAGE_NAME}:latest"
         DOCKER_CREDS_ID  = "dockerhub-creds"
@@ -42,10 +42,8 @@ pipeline {
 
     post {
         always {
-           stage('Build Docker Image') {
-            steps {
-                dir('task-5-jenkins-pipeline') {
-                    sh "docker build -t ${FULL_IMAGE} -t ${LATEST_IMAGE} ."
-                }
-            }
+            sh 'docker logout || true'
+            sh 'docker image prune -f || true'
         }
+    }
+}
