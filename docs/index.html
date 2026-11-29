@@ -1,0 +1,215 @@
+### 2. Static Showcase Webpage (`docs/index.html`)
+GitHub Pages natively publishes static sites directly from a `/docs` folder on your `main` branch without interfering with your root `Dockerfile` or `Jenkinsfile`.
+
+Create `docs/index.html` in your repository and paste this code:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud & DevOps Internship Portfolio | Sudarshan Birajdar</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1f2937;
+      --primary: #38bdf8;
+      --accent: #22c55e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      padding: 4rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--accent);
+      color: #4ade80;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 0.6rem; }
+    header p { color: #e2e8f0; max-width: 720px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+    .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #082f49; }
+    .btn-outline { border: 1px solid #94a3b8; color: #f8fafc; }
+    .container { max-width: 1120px; margin: 3rem auto; padding: 0 1.5rem; }
+    .section-title { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--primary); }
+    .section-sub { color: var(--muted); margin-bottom: 2rem; }
+    .architecture {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      margin-bottom: 3rem;
+    }
+    .flow { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1rem; }
+    .node {
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .arrow { color: var(--muted); font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover { border-color: var(--primary); }
+    .task-num { color: var(--accent); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card h3 { margin: 0.35rem 0 0.8rem; font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.8rem; }
+    .outcome {
+      background: #0f172a;
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.88rem;
+      color: #d1d5db;
+      margin-top: 0.6rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+    .tag {
+      background: #1e293b;
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="pill">ELEVANCE SKILLS • CLOUD & DEVOPS INTERNSHIP</span>
+    <h1>End-to-End Cloud Infrastructure & CI/CD Automation</h1>
+    <p>A complete hands-on implementation of Infrastructure as Code, Configuration Management, Container Orchestration, and Automated Jenkins Pipelines on AWS.</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://github.com/bsudarshan7/Cloud-Technology-Internship-tasks--Elevanceskills" target="_blank">View GitHub Repository</a>
+      <a class="btn btn-outline" href="https://hub.docker.com/r/bsudarshan7/ansible-cicd-demo" target="_blank">View Docker Hub Registry</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="architecture">
+      <h2 class="section-title">Automated CI/CD Pipeline Workflow</h2>
+      <p class="section-sub">How code changes move automatically from GitHub to a versioned Docker Hub release:</p>
+      <div class="flow">
+        <div class="node">1. Git Push to main</div>
+        <span class="arrow">→</span>
+        <div class="node">2. GitHub Webhook (HTTP 200)</div>
+        <span class="arrow">→</span>
+        <div class="node">3. Jenkins Declarative Build</div>
+        <span class="arrow">→</span>
+        <div class="node">4. Docker Image Build</div>
+        <span class="arrow">→</span>
+        <div class="node">5. Push to Docker Hub</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Internship Tasks, Process & Outcomes</h2>
+    <p class="section-sub">Detailed breakdown of all six completed modules inside the repository.</p>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="task-num">Task 01 • Configuration Management</span>
+          <h3>Ansible Playbook Automation</h3>
+          <p><strong>Process:</strong> Authored an Ansible YAML playbook targeting an Ubuntu EC2 host over SSH to update apt packages, install Docker Engine, pull the application image from Docker Hub, and launch the container in detached mode.</p>
+          <div class="outcome"><strong>Outcome:</strong> Zero-touch, repeatable server provisioning and container deployment via a single <code>ansible-playbook</code> execution.</div>
+        </div>
+        <div class="tags"><span class="tag">Ansible</span><span class="tag">YAML</span><span class="tag">Docker</span><span class="tag">SSH</span></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="task-num">Task 02 • Infrastructure as Code</span>
+          <h3>Terraform AWS EC2 Provisioning</h3>
+          <p><strong>Process:</strong> Wrote declarative Terraform HCL configuration defining an AWS Security Group (allowing inbound TCP ports 22 and 80) and an Ubuntu EC2 instance bootstrapped with a <code>user_data</code> script to install Docker at boot.</p>
+          <div class="outcome"><strong>Outcome:</strong> Fully automated cloud server creation and teardown using <code>terraform init</code>, <code>plan</code>, and <code>apply</code>.</div>
+        </div>
+        <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS EC2</span><span class="tag">Security Groups</span><span class="tag">IaC</span></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="task-num">Task 03 • Multi-Container Setup</span>
+          <h3>Docker Compose with Watchtower</h3>
+          <p><strong>Process:</strong> Created a <code>docker-compose.yml</code> file defining an Nginx web service serving static assets on port 80 alongside a Watchtower service mounted to <code>/var/run/docker.sock</code> for automated image polling.</p>
+          <div class="outcome"><strong>Outcome:</strong> Multi-container stack capable of automatically detecting and applying new container image updates without manual intervention.</div>
+        </div>
+        <div class="tags"><span class="tag">Docker Compose</span><span class="tag">Nginx</span><span class="tag">Watchtower</span></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="task-num">Task 04 • Cloud Container Deployment</span>
+          <h3>Manual EC2 Deployment & Port Exposure</h3>
+          <p><strong>Process:</strong> Connected to a live AWS EC2 instance via SSH, authenticated with Docker Hub, pulled the built container image, and mapped container port 80 to host port 80 using <code>docker run -d -p 80:80</code>.</p>
+          <div class="outcome"><strong>Outcome:</strong> Live web application accessible publicly via the EC2 instance's Public IPv4 address.</div>
+        </div>
+        <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Docker CLI</span><span class="tag">Linux</span></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="task-num">Task 05 • Continuous Integration</span>
+          <h3>Declarative Jenkins Pipeline</h3>
+          <p><strong>Process:</strong> Configured Jenkins on Ubuntu with Docker permissions and stored Docker Hub access tokens in Jenkins Credentials. Authored a 3-stage <code>Jenkinsfile</code> to checkout GitHub code, build tagged Docker images, and push them to Docker Hub.</p>
+          <div class="outcome"><strong>Outcome:</strong> Automated, credential-safe Docker image builds tagged by Jenkins build number and <code>latest</code>.</div>
+        </div>
+        <div class="tags"><span class="tag">Jenkins</span><span class="tag">Groovy Jenkinsfile</span><span class="tag">Docker Hub</span></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="task-num">Task 06 • Continuous Delivery Trigger</span>
+          <h3>GitHub Webhook Integration</h3>
+          <p><strong>Process:</strong> Enabled GitHub hook triggers in Jenkins and configured a repository webhook pointing to <code>/github-webhook/</code> for push events on the <code>main</code> branch.</p>
+          <div class="outcome"><strong>Outcome:</strong> Pushing any commit to <code>main</code> automatically triggers Jenkins builds within seconds with verified HTTP 200 deliveries.</div>
+        </div>
+        <div class="tags"><span class="tag">GitHub Webhooks</span><span class="tag">CI/CD</span><span class="tag">Automation</span></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Built & Documented by Sudarshan Birajdar • Cloud Technology Internship (Elevance Skills)
+  </footer>
+</body>
+</html>
